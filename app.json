@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Inclu",
+    "slug": "inclu",
+    "version": "1.0.0",
+    "scheme": "inclu",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0C1524"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.inclu.client"
+    },
+    "android": {
+      "package": "app.inclu.client",
+      "adaptiveIcon": {
+        "backgroundColor": "#0C1524",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": ["expo-router", "expo-font", "expo-splash-screen"]
+  }
+}
