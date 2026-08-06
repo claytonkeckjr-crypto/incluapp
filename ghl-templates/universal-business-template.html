@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[BUSINESS_NAME] — [TAGLINE]</title>
+<!-- ================================================================
+  UNIVERSAL BUSINESS TEMPLATE — GHL-READY
+  ----------------------------------------------------------------
+  HOW TO USE IN GOHIGHLEVEL:
+    Option A (recommended): Sites → Websites/Funnels → new page →
+      add a full-width section → drag in a CUSTOM CODE element →
+      paste everything between the PASTE-START and PASTE-END
+      markers below.
+    Option B: use as a complete standalone page (custom HTML hosting).
+
+  EVERYTHING IS CONFIGURED IN TWO PLACES:
+    1. THEME — the data-ubt-theme attribute on the .ubt-page div
+       (presets: clinical, hospitality, estate, wealth, vitality, slate)
+       or edit the CSS variables in the THEME SETTINGS block.
+    2. CONTENT — search for [BRACKETED_TOKENS] and replace with your
+       business copy. Image slots are labeled placeholders; replace
+       each <div class="ubt-ph">…</div> with an <img> from your GHL
+       Media Library.
+
+  GHL COMPATIBILITY NOTES:
+    • All CSS is scoped under .ubt-page — GHL's injected global styles
+      will not collide with it, and it will not leak into GHL UI.
+    • No build step, no external JS libraries. Fonts come from Google
+      Fonts only. Icons are inline SVG.
+    • Any iframe you embed (booking calendar, forms) must use a fixed
+      min-height (e.g. min-height:769px) — NEVER height:100%, because
+      the parent has no fixed height and the iframe will collapse.
+      Keep GHL's form_embed.js for auto-resize.
+================================================================= -->
+</head>
+<body style="margin:0;">
+<!-- ============ PASTE-START (copy from here into GHL) ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =================================================================
+   THEME SETTINGS — the whole design is driven by these variables.
+   Pick a preset via data-ubt-theme on .ubt-page, or edit the
+   defaults below to brand for any business.
+================================================================= */
+.ubt-page{
+  /* -------- colors -------- */
+  --bg:            #10151d;   /* page background            */
+  --surface:       #171e28;   /* cards / panels             */
+  --surface-2:     #1f2833;   /* nested surfaces, inputs    */
+  --line:          rgba(255,255,255,.10);  /* hairline borders */
+  --accent:        #52c7bd;   /* brand accent               */
+  --accent-ink:    #06231f;   /* text ON accent buttons     */
+  --text:          #f4f6f8;   /* primary text               */
+  --text-dim:      #aeb7c2;   /* secondary text             */
+  --band-bg:       #f4f6f6;   /* light "services" band bg   */
+  --band-card:     #ffffff;   /* cards inside the band      */
+  --band-text:     #16202a;   /* text inside the band       */
+  --band-dim:      #55606c;   /* secondary text in band     */
+  /* -------- typography -------- */
+  --font-head:     'DM Serif Display', Georgia, serif;
+  --font-body:     'Plus Jakarta Sans', -apple-system, Segoe UI, sans-serif;
+  --head-weight:   400;
+  --head-transform:none;      /* set to uppercase for bold/sport brands */
+  --head-spacing:  0;
+  /* -------- shape -------- */
+  --radius:        14px;
+  --radius-btn:    10px;
+
+  background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ THEME PRESETS (match the five reference designs) ==== */
+/* Dental / medical / clinical — deep teal + aqua */
+.ubt-page[data-ubt-theme="clinical"]{
+  --bg:#0d3237; --surface:#11414a; --surface-2:#175059;
+  --accent:#8fe0d8; --accent-ink:#062a28;
+  --band-bg:#f2f7f7; --band-card:#ffffff;
+}
+/* Hospitality / travel / restaurant — warm charcoal + terracotta */
+.ubt-page[data-ubt-theme="hospitality"]{
+  --bg:#171310; --surface:#201a15; --surface-2:#2a221b;
+  --accent:#c96f3b; --accent-ink:#fff6ef; --text:#f5efe7; --text-dim:#c2b6a8;
+  --band-bg:#201a15; --band-card:#2a221b; --band-text:#f5efe7; --band-dim:#c2b6a8;
+}
+/* Real estate / legal / consulting — black + copper */
+.ubt-page[data-ubt-theme="estate"]{
+  --bg:#0d0d0f; --surface:#16161a; --surface-2:#1f1f24;
+  --accent:#c98a5e; --accent-ink:#1a0f06; --text:#f3f0ec; --text-dim:#b3aca3;
+  --band-bg:#16161a; --band-card:#1f1f24; --band-text:#f3f0ec; --band-dim:#b3aca3;
+}
+/* Financial / insurance / professional — deep green + gold */
+.ubt-page[data-ubt-theme="wealth"]{
+  --bg:#0f2318; --surface:#143020; --surface-2:#1a3d29;
+  --accent:#d8b45a; --accent-ink:#1d1503; --text:#f6f3e8; --text-dim:#c5c4ae;
+  --band-bg:#f4eeda; --band-card:#143020; --band-text:#f6f3e8; --band-dim:#c5c4ae;
+}
+/* Fitness / trades / bold brands — black + lime, condensed caps */
+.ubt-page[data-ubt-theme="vitality"]{
+  --bg:#0a0a0a; --surface:#141414; --surface-2:#1d1d1d;
+  --accent:#b6f524; --accent-ink:#101400; --text:#f5f5f5; --text-dim:#b0b0b0;
+  --band-bg:#141414; --band-card:#1d1d1d; --band-text:#f5f5f5; --band-dim:#b0b0b0;
+  --font-head:'Oswald', Impact, sans-serif; --head-weight:600;
+  --head-transform:uppercase; --head-spacing:.02em; --radius:10px; --radius-btn:8px;
+}
+
+/* ============ RESET (scoped) ============ */
+.ubt-page *,.ubt-page *::before,.ubt-page *::after{box-sizing:border-box;margin:0;padding:0;}
+.ubt-page{overflow-x:clip;}
+.ubt-page img{max-width:100%;display:block;}
+.ubt-page a{color:inherit;text-decoration:none;}
+.ubt-page button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;}
+.ubt-page h1,.ubt-page h2,.ubt-page h3,.ubt-page p,.ubt-page button{overflow-wrap:break-word;min-width:0;}
+.ubt-page h1,.ubt-page h2,.ubt-page h3{
+  font-family:var(--font-head);font-weight:var(--head-weight);
+  text-transform:var(--head-transform);letter-spacing:var(--head-spacing);line-height:1.12;
+}
+
+/* ============ LAYOUT SHELL ============ */
+.ubt-page .ubt-wrap{max-width:1440px;margin:0 auto;padding:0 24px;}
+.ubt-page .ubt-shell{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start;}
+.ubt-page .ubt-shell>main{min-width:0;}
+
+/* ============ HEADER / NAV ============ */
+.ubt-page .ubt-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.ubt-page .ubt-nav{display:flex;align-items:center;gap:28px;padding:16px 0;position:relative;}
+.ubt-page .ubt-logo{display:flex;align-items:center;gap:12px;font-family:var(--font-head);}
+.ubt-page .ubt-logo-mark{width:46px;height:46px;border:1.5px solid var(--text);display:grid;place-items:center;font-size:20px;letter-spacing:.5px;}
+.ubt-page .ubt-logo-mark span{transform:translateY(1px);}
+.ubt-page .ubt-links{display:flex;gap:8px;margin-left:auto;}
+.ubt-page .ubt-links a{padding:8px 14px;font-size:15px;font-weight:500;color:var(--text-dim);border-bottom:2px solid transparent;transition:color .2s;}
+.ubt-page .ubt-links a:hover,.ubt-page .ubt-links a.is-active{color:var(--text);border-bottom-color:var(--accent);}
+.ubt-page .ubt-nav-cta{margin-left:12px;padding:11px 22px;border:1.5px solid var(--accent);border-radius:var(--radius-btn);font-weight:600;font-size:15px;color:var(--text);transition:.2s;}
+.ubt-page .ubt-nav-cta:hover{background:var(--accent);color:var(--accent-ink);}
+.ubt-page .ubt-burger{display:none;margin-left:auto;width:42px;height:42px;border:1px solid var(--line);border-radius:8px;place-items:center;}
+.ubt-page .ubt-burger svg{width:22px;height:22px;stroke:var(--text);}
+
+/* ============ BUTTONS ============ */
+.ubt-page .ubt-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:var(--radius-btn);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px;transition:.2s;box-shadow:0 6px 20px -8px color-mix(in srgb,var(--accent) 70%,transparent);}
+.ubt-page .ubt-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.ubt-page .ubt-btn--ghost{background:transparent;color:var(--text);border:1.5px solid var(--accent);box-shadow:none;}
+.ubt-page .ubt-btn--ghost:hover{background:var(--accent);color:var(--accent-ink);}
+
+/* ============ HERO ============ */
+.ubt-page .ubt-hero{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:36px;align-items:center;padding:56px 0 40px;}
+.ubt-page .ubt-hero h1{font-size:clamp(34px,4.2vw,58px);}
+.ubt-page .ubt-hero h1 .accent{color:var(--accent);}
+.ubt-page .ubt-hero p{margin:20px 0 28px;max-width:46ch;color:var(--text-dim);font-size:17px;}
+.ubt-page .ubt-hero-media{border-radius:var(--radius);overflow:hidden;min-height:380px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);}
+
+/* ============ FEATURE CARDS BAND ============ */
+.ubt-page .ubt-band{background:var(--band-bg);color:var(--band-text);border-radius:var(--radius);padding:34px;margin:8px 0 40px;}
+.ubt-page .ubt-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
+.ubt-page .ubt-card{background:var(--band-card);color:var(--band-text);border:1px solid color-mix(in srgb,var(--band-text) 10%,transparent);border-radius:var(--radius);padding:28px 22px;text-align:center;transition:.25s;}
+.ubt-page .ubt-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(0,0,0,.45);}
+.ubt-page .ubt-card svg{width:46px;height:46px;stroke:var(--accent);fill:none;stroke-width:1.6;margin:0 auto 16px;}
+.ubt-page .ubt-card h3{font-size:20px;margin-bottom:10px;}
+.ubt-page .ubt-card p{font-size:14px;color:var(--band-dim);line-height:1.55;}
+.ubt-page .ubt-card .rule{width:44px;height:3px;background:var(--accent);margin:18px auto 0;border-radius:2px;}
+
+/* ============ ABOUT / SPLIT SECTION ============ */
+.ubt-page .ubt-split{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:40px;align-items:center;padding:36px 0 56px;}
+.ubt-page .ubt-kicker{width:44px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:18px;}
+.ubt-page .ubt-split h2{font-size:clamp(28px,3vw,40px);}
+.ubt-page .ubt-split h2 .accent{color:var(--accent);}
+.ubt-page .ubt-split p{margin:18px 0 26px;color:var(--text-dim);max-width:52ch;}
+.ubt-page .ubt-split-media{border-radius:var(--radius);overflow:hidden;min-height:340px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);}
+
+/* ============ TESTIMONIALS ============ */
+.ubt-page .ubt-quotes{padding:8px 0 56px;}
+.ubt-page .ubt-quotes h2{font-size:clamp(26px,2.6vw,36px);margin-bottom:26px;}
+.ubt-page .ubt-quotes h2 .accent{color:var(--accent);}
+.ubt-page .ubt-quote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+.ubt-page .ubt-quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+.ubt-page .ubt-quote .stars{color:var(--accent);letter-spacing:3px;font-size:15px;margin-bottom:12px;}
+.ubt-page .ubt-quote p{font-size:15px;color:var(--text-dim);}
+.ubt-page .ubt-quote footer{margin-top:16px;font-weight:600;font-size:14px;}
+
+/* ============ CONTACT / BOOKING ============ */
+.ubt-page .ubt-contact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:40px;margin-bottom:56px;text-align:center;}
+.ubt-page .ubt-contact h2{font-size:clamp(26px,2.6vw,36px);}
+.ubt-page .ubt-contact h2 .accent{color:var(--accent);}
+.ubt-page .ubt-contact>p{margin:14px auto 26px;max-width:56ch;color:var(--text-dim);}
+
+/* ============ AI ASSISTANT SIDEBAR ============ */
+.ubt-page .ubt-ai{position:sticky;top:92px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:16px;margin:56px 0;min-width:0;}
+.ubt-page .ubt-ai-head{display:flex;gap:12px;align-items:flex-start;}
+.ubt-page .ubt-ai-head .spark{width:26px;height:26px;stroke:var(--accent);fill:var(--accent);flex:none;margin-top:2px;}
+.ubt-page .ubt-ai-head h3{font-size:19px;display:flex;align-items:center;gap:10px;width:100%;flex-wrap:wrap;}
+.ubt-page .ubt-ai-status{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--text-dim);text-transform:none;letter-spacing:0;}
+.ubt-page .ubt-ai-status .dot{width:8px;height:8px;border-radius:50%;background:#37d67a;box-shadow:0 0 8px #37d67a;}
+.ubt-page .ubt-ai-head p{font-size:13.5px;color:var(--text-dim);margin-top:4px;line-height:1.5;}
+.ubt-page .ubt-ai-media{position:relative;border-radius:calc(var(--radius) - 4px);overflow:hidden;aspect-ratio:4/4.6;background:var(--surface-2);}
+.ubt-page .ubt-ai-controls{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px;}
+.ubt-page .ubt-ai-controls .push{margin-left:auto;}
+.ubt-page .ubt-icon-btn{width:42px;height:42px;border-radius:50%;background:rgba(10,12,14,.55);backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);transition:.2s;}
+.ubt-page .ubt-icon-btn:hover{background:var(--accent);}
+.ubt-page .ubt-icon-btn:hover svg{stroke:var(--accent-ink);}
+.ubt-page .ubt-icon-btn svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.8;}
+.ubt-page .ubt-ai-prompts h4{font-family:var(--font-body);font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;margin-bottom:12px;}
+.ubt-page .ubt-prompt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:calc(var(--radius-btn) + 2px);padding:13px 16px;font-size:14.5px;font-weight:500;color:var(--text);margin-bottom:10px;transition:.2s;}
+.ubt-page .ubt-prompt:hover{border-color:var(--accent);}
+.ubt-page .ubt-prompt svg{width:16px;height:16px;stroke:var(--text-dim);fill:none;stroke-width:2;flex:none;}
+.ubt-page .ubt-ai-log{display:none;flex-direction:column;gap:8px;max-height:180px;overflow-y:auto;}
+.ubt-page .ubt-ai-log.has-msgs{display:flex;}
+.ubt-page .ubt-msg{font-size:14px;padding:10px 14px;border-radius:12px;max-width:88%;overflow-wrap:break-word;}
+.ubt-page .ubt-msg--user{align-self:flex-end;background:var(--accent);color:var(--accent-ink);}
+.ubt-page .ubt-msg--bot{align-self:flex-start;background:var(--surface-2);color:var(--text-dim);}
+.ubt-page .ubt-ai-inputrow{display:flex;gap:10px;}
+.ubt-page .ubt-ai-input{flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-btn);padding:12px 14px;font-family:var(--font-body);font-size:14.5px;color:var(--text);outline:none;}
+.ubt-page .ubt-ai-input::placeholder{color:var(--text-dim);}
+.ubt-page .ubt-ai-input:focus{border-color:var(--accent);}
+.ubt-page .ubt-ai-send{flex:none;width:48px;border-radius:var(--radius-btn);background:var(--accent);display:grid;place-items:center;transition:.2s;}
+.ubt-page .ubt-ai-send:hover{filter:brightness(1.08);}
+.ubt-page .ubt-ai-send svg{width:20px;height:20px;stroke:var(--accent-ink);fill:none;stroke-width:2;}
+.ubt-page .ubt-ai-disclaimer{font-size:11.5px;color:var(--text-dim);text-align:center;line-height:1.5;}
+
+/* ============ FOOTER ============ */
+.ubt-page .ubt-footer{border-top:1px solid var(--line);padding:28px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13.5px;color:var(--text-dim);}
+.ubt-page .ubt-footer .legal{margin-left:auto;display:flex;gap:18px;}
+.ubt-page .ubt-footer a:hover{color:var(--accent);}
+
+/* ============ IMAGE PLACEHOLDERS ============
+   Replace each .ubt-ph div with:  <img src="YOUR_GHL_MEDIA_URL" alt="…" style="width:100%;height:100%;object-fit:cover;">
+============================================== */
+.ubt-page .ubt-ph{width:100%;height:100%;min-height:inherit;display:grid;place-items:center;background:
+  linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--surface-2)),var(--surface-2));}
+.ubt-page .ubt-ph::after{content:attr(data-label);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);border:1px dashed var(--line);padding:10px 16px;border-radius:8px;text-align:center;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1180px){
+  .ubt-page .ubt-shell{grid-template-columns:minmax(0,1fr);}
+  .ubt-page .ubt-ai{position:static;max-width:520px;margin:0 auto 56px;}
+  .ubt-page .ubt-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ubt-page .ubt-quote-grid{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:900px){
+  .ubt-page .ubt-links,.ubt-page .ubt-nav-cta{display:none;}
+  .ubt-page .ubt-burger{display:grid;}
+  .ubt-page .ubt-nav.is-open .ubt-links{display:flex;position:absolute;top:100%;left:-24px;right:-24px;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px 20px;box-shadow:0 24px 40px -24px rgba(0,0,0,.6);}
+  .ubt-page .ubt-hero,.ubt-page .ubt-split{grid-template-columns:minmax(0,1fr);}
+  .ubt-page .ubt-hero-media,.ubt-page .ubt-split-media{min-height:260px;}
+}
+@media (max-width:560px){
+  .ubt-page .ubt-cards{grid-template-columns:minmax(0,1fr);}
+  .ubt-page .ubt-band{padding:22px;}
+}
+</style>
+
+<!-- CHANGE THE THEME HERE: clinical | hospitality | estate | wealth | vitality | (remove attribute for neutral slate) -->
+<div class="ubt-page" data-ubt-theme="clinical" id="ubt-top">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="ubt-header">
+    <div class="ubt-wrap">
+      <nav class="ubt-nav" id="ubtNav">
+        <a class="ubt-logo" href="#ubt-top" aria-label="[BUSINESS_NAME] home">
+          <span class="ubt-logo-mark"><span>[BN]</span></span><!-- 2-letter monogram, e.g. DC -->
+        </a>
+        <div class="ubt-links">
+          <a href="#ubt-top" class="is-active">Home</a>
+          <a href="#ubt-about">About</a>
+          <a href="#ubt-services">Services</a>
+          <a href="#ubt-reviews">Reviews</a>
+          <a href="#ubt-contact">Contact</a>
+        </div>
+        <a class="ubt-nav-cta" href="#ubt-contact">[PRIMARY_CTA]</a><!-- e.g. Book Appointment -->
+        <button class="ubt-burger" aria-label="Menu" onclick="document.getElementById('ubtNav').classList.toggle('is-open')">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ubt-wrap">
+    <div class="ubt-shell">
+
+      <!-- ==================== MAIN COLUMN ==================== -->
+      <main>
+
+        <!-- ---------- HERO ---------- -->
+        <section class="ubt-hero">
+          <div>
+            <h1>[HEADLINE_LINE_1].<br>[HEADLINE_LINE_2].<br><span class="accent">[HEADLINE_LINE_3].</span></h1>
+            <p>[HERO_SUBTEXT — one or two sentences on what you do, who it's for, and the outcome customers get.]</p>
+            <a class="ubt-btn" href="#ubt-contact">[HERO_CTA]</a><!-- e.g. Schedule Your Visit -->
+          </div>
+          <div class="ubt-hero-media">
+            <div class="ubt-ph" data-label="Hero image · 1200×900"></div>
+          </div>
+        </section>
+
+        <!-- ---------- SERVICES / FEATURE CARDS ---------- -->
+        <section class="ubt-band" id="ubt-services">
+          <div class="ubt-cards">
+            <div class="ubt-card">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+              <h3>[SERVICE_1]</h3>
+              <p>[SERVICE_1_DESCRIPTION — one or two short sentences.]</p>
+              <div class="rule"></div>
+            </div>
+            <div class="ubt-card">
+              <svg viewBox="0 0 24 24"><path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18M9.5 8L12 21 14.5 8"/></svg>
+              <h3>[SERVICE_2]</h3>
+              <p>[SERVICE_2_DESCRIPTION — one or two short sentences.]</p>
+              <div class="rule"></div>
+            </div>
+            <div class="ubt-card">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>
+              <h3>[SERVICE_3]</h3>
+              <p>[SERVICE_3_DESCRIPTION — one or two short sentences.]</p>
+              <div class="rule"></div>
+            </div>
+            <div class="ubt-card">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.4-3.2 7.6-8 9-4.8-1.4-8-4.6-8-9V6z"/><path d="M8.5 12l2.4 2.4L15.5 9.8"/></svg>
+              <h3>[SERVICE_4]</h3>
+              <p>[SERVICE_4_DESCRIPTION — one or two short sentences.]</p>
+              <div class="rule"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- ABOUT / SPLIT ---------- -->
+        <section class="ubt-split" id="ubt-about">
+          <div>
+            <div class="ubt-kicker"></div>
+            <h2>[ABOUT_HEADLINE_LINE_1].<br><span class="accent">[ABOUT_HEADLINE_LINE_2].</span></h2>
+            <p>[ABOUT_PARAGRAPH — what makes you different, your approach, your promise. Two to three sentences.]</p>
+            <a class="ubt-btn ubt-btn--ghost" href="#ubt-contact">Learn More</a>
+          </div>
+          <div class="ubt-split-media">
+            <div class="ubt-ph" data-label="Team / interior image · 1000×760"></div>
+          </div>
+        </section>
+
+        <!-- ---------- TESTIMONIALS ---------- -->
+        <section class="ubt-quotes" id="ubt-reviews">
+          <h2>What Our Clients <span class="accent">Say.</span></h2>
+          <div class="ubt-quote-grid">
+            <blockquote class="ubt-quote">
+              <div class="stars">★★★★★</div>
+              <p>"[TESTIMONIAL_1 — a short, specific customer quote about results or experience.]"</p>
+              <footer>— [CUSTOMER_1_NAME]</footer>
+            </blockquote>
+            <blockquote class="ubt-quote">
+              <div class="stars">★★★★★</div>
+              <p>"[TESTIMONIAL_2 — a short, specific customer quote about results or experience.]"</p>
+              <footer>— [CUSTOMER_2_NAME]</footer>
+            </blockquote>
+            <blockquote class="ubt-quote">
+              <div class="stars">★★★★★</div>
+              <p>"[TESTIMONIAL_3 — a short, specific customer quote about results or experience.]"</p>
+              <footer>— [CUSTOMER_3_NAME]</footer>
+            </blockquote>
+          </div>
+        </section>
+
+        <!-- ---------- CONTACT / BOOKING ---------- -->
+        <section class="ubt-contact" id="ubt-contact">
+          <h2>Ready to <span class="accent">Get Started?</span></h2>
+          <p>[CONTACT_SUBTEXT — invite the visitor to book or reach out. Mention phone/hours if useful: [PHONE] · [HOURS].]</p>
+          <a class="ubt-btn" href="[BOOKING_LINK]">[PRIMARY_CTA]</a>
+          <!-- OPTION: embed your GHL booking calendar instead of the button.
+               IMPORTANT: keep min-height fixed — never height:100% (it will collapse).
+          <iframe src="https://api.leadconnectorhq.com/widget/bookings/YOUR_CALENDAR_ID"
+                  style="width:100%;border:none;overflow:hidden;min-height:769px;border-radius:12px;"
+                  scrolling="no" id="ubt_booking"></iframe>
+          <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+          -->
+        </section>
+
+      </main>
+
+      <!-- ==================== AI ASSISTANT SIDEBAR ==================== -->
+      <aside class="ubt-ai" aria-label="AI assistant">
+        <div class="ubt-ai-head">
+          <svg class="spark" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg>
+          <div style="width:100%;">
+            <h3>AI [ASSISTANT_NAME] <span class="ubt-ai-status"><span class="dot"></span>Online</span></h3>
+            <p>[ASSISTANT_TAGLINE — e.g. "Your intelligent concierge, here to help you 24/7."]</p>
+          </div>
+        </div>
+
+        <div class="ubt-ai-media">
+          <div class="ubt-ph" data-label="AI avatar video / photo"></div>
+          <!-- OPTION: replace the placeholder above with your AI-avatar embed
+               (HeyGen / D-ID / Tavus / GHL video). If it's an iframe, give it
+               a fixed height — never height:100%. -->
+          <div class="ubt-ai-controls">
+            <button class="ubt-icon-btn" aria-label="Microphone"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+            <button class="ubt-icon-btn" aria-label="Video"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></svg></button>
+            <button class="ubt-icon-btn push" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+        </div>
+
+        <div class="ubt-ai-prompts">
+          <h4>How can I help you today?</h4>
+          <button class="ubt-prompt" data-ubt-prompt>[QUICK_PROMPT_1 — e.g. "Tell me about your services"]<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="ubt-prompt" data-ubt-prompt>[QUICK_PROMPT_2 — e.g. "Help me book an appointment"]<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="ubt-prompt" data-ubt-prompt>[QUICK_PROMPT_3 — e.g. "What are your prices?"]<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+
+        <div class="ubt-ai-log" id="ubtAiLog" aria-live="polite"></div>
+
+        <div class="ubt-ai-inputrow">
+          <input class="ubt-ai-input" id="ubtAiInput" type="text" placeholder="Type your message..." autocomplete="off">
+          <button class="ubt-ai-send" id="ubtAiSend" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+        </div>
+
+        <p class="ubt-ai-disclaimer">AI responses are for assistance only and may not always be accurate.</p>
+      </aside>
+
+    </div><!-- /.ubt-shell -->
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="ubt-footer">
+      <span>© <span id="ubtYear"></span> [BUSINESS_NAME]. All rights reserved.</span>
+      <div class="legal">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </div>
+    </footer>
+  </div><!-- /.ubt-wrap -->
+</div><!-- /.ubt-page -->
+
+<script>
+(function(){
+  "use strict";
+  /* ==============================================================
+     AI ASSISTANT WIRING — pick ONE integration in ubtHandleSend().
+     Out of the box it runs a friendly demo reply so the panel
+     feels alive before you connect anything.
+  ============================================================== */
+  var log   = document.getElementById('ubtAiLog');
+  var input = document.getElementById('ubtAiInput');
+  var send  = document.getElementById('ubtAiSend');
+  var yearEl= document.getElementById('ubtYear');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  function addMsg(text, who){
+    var b = document.createElement('div');
+    b.className = 'ubt-msg ubt-msg--' + who;
+    b.textContent = text;
+    log.appendChild(b);
+    log.classList.add('has-msgs');
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function ubtHandleSend(message){
+    if (!message) return;
+    addMsg(message, 'user');
+    input.value = '';
+
+    /* --- INTEGRATION OPTION 1: open the GHL chat widget ---------
+       Install your GHL Chat Widget on the page (Sites → Chat Widget
+       → embed code in the funnel's footer tracking code), then
+       uncomment:
+    if (window.leadConnector && window.leadConnector.chatWidget) {
+      window.leadConnector.chatWidget.openWidget();
+      return;
+    }
+    ------------------------------------------------------------- */
+
+    /* --- INTEGRATION OPTION 2: POST to a GHL inbound webhook ----
+       Create a workflow with an Inbound Webhook trigger and paste
+       its URL below to capture messages as leads:
+    fetch('YOUR_GHL_INBOUND_WEBHOOK_URL', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ message: message, page: location.href })
+    });
+    ------------------------------------------------------------- */
+
+    /* --- INTEGRATION OPTION 3: conversational AI embed ----------
+       If you use GHL Conversation AI or a third-party avatar
+       (HeyGen, Tavus, etc.), forward `message` to its SDK here.
+    ------------------------------------------------------------- */
+
+    /* Demo fallback reply (remove once integrated): */
+    setTimeout(function(){
+      addMsg("Thanks for reaching out! Tap “[PRIMARY_CTA]” above or call [PHONE] and our team will take great care of you.", 'bot');
+    }, 500);
+  }
+
+  send.addEventListener('click', function(){ ubtHandleSend(input.value.trim()); });
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') ubtHandleSend(input.value.trim());
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ubt-prompt]'), function(btn){
+    btn.addEventListener('click', function(){
+      ubtHandleSend(btn.textContent.trim());
+    });
+  });
+
+  /* Smooth-scroll for in-page anchors + close mobile menu */
+  Array.prototype.forEach.call(document.querySelectorAll('.ubt-page a[href^="#"]'), function(a){
+    a.addEventListener('click', function(e){
+      var target = document.querySelector(a.getAttribute('href'));
+      if (target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+        document.getElementById('ubtNav').classList.remove('is-open');
+      }
+    });
+  });
+})();
+</script>
+<!-- ============ PASTE-END (copy up to here into GHL) ============ -->
+</body>
+</html>
