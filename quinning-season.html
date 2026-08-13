@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quinning Season | Business Credit & Funding Strategies</title>
+    <meta name="description" content="Unlock business credit, secure funding, and scale your business with Quinn Gibson Lewis. Get the Quinning Season eBook and expert consultation for urban professionals.">
+    <meta name="keywords" content="Business Credit, Funding, Entrepreneurship, Quinn Gibson Lewis, Quinning Season, Corporate Credit, Business Coaching, Wealth Building, Minority Business Funding">
+    <meta name="author" content="Quinn Gibson Lewis">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quinning Season | Turn Your Vision Into a Funded Reality">
+    <meta property="og:description" content="Join the movement empowering urban professionals to unlock business credit, build wealth, and scale smart with Quinn Gibson Lewis.">
+    <meta property="og:image" content="https://storage.googleapis.com/msgsndr/LgRVFPCaTSUDI98gnphT/media/6959d49105b511498d008531.jpg">
+    <meta property="og:url" content="https://quinningseason.com">
+    <meta property="og:site_name" content="Quinning Season">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Quinning Season | Business Credit & Funding">
+    <meta name="twitter:description" content="Join the movement empowering urban professionals to unlock business credit, build wealth, and scale smart with Quinn Gibson Lewis.">
+    <meta name="twitter:image" content="https://storage.googleapis.com/msgsndr/LgRVFPCaTSUDI98gnphT/media/6959d49105b511498d008531.jpg">
+
+    <style>
+        /* =====================
+           CSS VARIABLES
+        ===================== */
+        :root {
+            --pink:    #FA94C3;
+            --purple:  #4B3B6E;
+            --dark:    #0F0F0F;
+            --charcoal:#1a1a1a;
+            --darker:  #0a0a0a;
+        }
+
+        /* =====================
+           RESET & BASE
+        ===================== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--dark);
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection { background: var(--pink); color: #fff; }
+
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; background: none; border: none; color: inherit; font-family: inherit; }
+        img { display: block; max-width: 100%; }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--pink); }
+
+        /* =====================
+           UTILITIES
+        ===================== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .sr-only { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+        /* =====================
+           NAVBAR
+        ===================== */
+        #navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        #navbar.scrolled {
+            background: rgba(15,15,15,0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(75,59,110,0.4);
+            box-shadow: 0 4px 30px rgba(75,59,110,0.2);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .nav-logo img {
+            height: 44px;
+            width: auto;
+            filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(255,255,255,0.5));
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links a,
+        .nav-links button {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links button:hover { color: var(--pink); }
+
+        .btn-login {
+            border: 2px solid var(--pink);
+            color: #fff;
+            padding: 0.5rem 1.25rem;
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: background 0.3s, color 0.3s;
+            box-shadow: 0 0 15px rgba(250,148,195,0.3);
+        }
+        .btn-login:hover { background: var(--pink); color: var(--dark); }
+
+        .btn-nav-cta {
+            background: linear-gradient(to right, var(--pink), #e06c9f);
+            color: var(--dark);
+            padding: 0.6rem 1.75rem;
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid rgba(250,148,195,0.5);
+            box-shadow: 0 0 20px rgba(250,148,195,0.4);
+            transition: transform 0.2s;
+        }
+        .btn-nav-cta:hover { transform: scale(1.05); }
+
+        /* Mobile hamburger */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 26px; height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: background 0.2s;
+        }
+        .nav-toggle:hover span { background: var(--pink); }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: rgba(15,15,15,0.97);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--purple);
+            padding: 0.5rem 1.5rem 1.5rem;
+            gap: 0;
+        }
+        .mobile-menu.open { display: flex; }
+
+        .mobile-menu a,
+        .mobile-menu button {
+            text-align: left;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid #222;
+            font-size: 0.95rem;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .mobile-menu a:hover,
+        .mobile-menu button:hover { color: var(--pink); border-color: var(--pink); }
+        .mobile-menu .mobile-cta { color: var(--pink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: none; }
+
+        @media (max-width: 767px) {
+            .nav-links { display: none; }
+            .nav-toggle { display: flex; }
+        }
+
+        /* =====================
+           HERO
+        ===================== */
+        #hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video-wrap {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-video-wrap video {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+        }
+        .hero-overlay-t {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, var(--dark) 0%, rgba(75,59,110,0.3) 50%, rgba(15,15,15,0.9) 100%);
+        }
+        .hero-overlay-lr {
+            position: absolute; inset: 0;
+            background: linear-gradient(to right, var(--dark), transparent, var(--dark));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(250,148,195,0.5);
+            background: rgba(250,148,195,0.1);
+            backdrop-filter: blur(4px);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--pink);
+        }
+
+        .hero-h1 {
+            font-size: clamp(2.2rem, 7vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero-h1 .grad {
+            background: linear-gradient(to right, var(--pink), #fff, var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse-grad 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-grad {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-p {
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: #e5e5e5;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--pink), #d66ba0);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 1rem;
+            min-width: 200px;
+            box-shadow: 0 0 30px rgba(250,148,195,0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(250,148,195,0.5); }
+
+        .btn-outline {
+            position: relative;
+            padding: 1rem 2.5rem;
+            border-radius: 2px;
+            font-weight: 500;
+            font-size: 1rem;
+            min-width: 200px;
+            border: 1px solid rgba(255,255,255,0.5);
+            color: #fff;
+            transition: color 0.3s, border-color 0.3s, background 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-outline:hover { border-color: var(--pink); color: var(--pink); background: rgba(255,255,255,0.05); }
+
+        /* =====================
+           ABOUT / BIO
+        ===================== */
+        #about {
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+            background: var(--dark);
+        }
+
+        .about-blob-r {
+            position: absolute;
+            top: -150px; right: -150px;
+            width: 500px; height: 500px;
+            background: var(--purple);
+            opacity: 0.15;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+        }
+        .about-blob-l {
+            position: absolute;
+            bottom: -120px; left: -120px;
+            width: 420px; height: 420px;
+            background: var(--pink);
+            opacity: 0.08;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img-col { order: -1; }
+        }
+
+        /* Section label */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .section-label .line { height: 2px; width: 48px; background: var(--pink); }
+        .section-label span {
+            color: var(--pink);
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .section-h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+        }
+
+        .quote-block {
+            background: linear-gradient(to right, rgba(75,59,110,0.2), transparent);
+            border-left: 4px solid var(--pink);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(4px);
+        }
+        .quote-block p { font-size: 1.1rem; color: rgba(255,255,255,0.85); font-style: italic; font-weight: 300; }
+
+        .about-body { color: #ccc; font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem; }
+
+        .credential-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+        .credential-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: border-color 0.2s;
+        }
+        .credential-list li:hover { border-color: rgba(250,148,195,0.3); }
+        .cred-icon {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: rgba(250,148,195,0.1);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .cred-icon svg { width: 18px; height: 18px; stroke: var(--pink); fill: none; }
+        .credential-list li span { font-weight: 500; font-size: 0.95rem; }
+
+        /* About image */
+        .about-img-col { display: flex; justify-content: center; position: relative; }
+
+        .about-img-glow {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            border-radius: 4px;
+            filter: blur(30px);
+            opacity: 0.35;
+            transform: rotate(3deg) scale(1.05);
+        }
+
+        .about-img-frame {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 4/5;
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--charcoal);
+            border: 1px solid #333;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+        .about-img-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .about-img-frame:hover img { transform: scale(1.05); }
+        .about-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, var(--dark), transparent); opacity: 0.6; }
+
+        .about-img-caption {
+            position: absolute;
+            bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 4px;
+        }
+        .about-img-caption .caption-label { color: var(--pink); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.25rem; }
+        .about-img-caption .caption-name { color: #fff; font-weight: 700; font-size: 1.05rem; }
+
+        /* =====================
+           SYSTEM / 4-PHASE
+        ===================== */
+        #system {
+            padding: 6rem 0;
+            background: var(--darker);
+            position: relative;
+        }
+
+        .system-bg {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at top, rgba(75,59,110,0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .section-title-wrap {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-title-wrap h2 { font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 800; margin-bottom: 1rem; }
+        .section-title-wrap p { font-size: 1.15rem; color: #aaa; font-weight: 300; }
+
+        .pink-text { color: var(--pink); }
+
+        .phases-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 900px) { .phases-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 500px) { .phases-grid { grid-template-columns: 1fr; } }
+
+        .phase-card {
+            background: #151515;
+            padding: 2rem;
+            border-radius: 2px;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .phase-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--purple), var(--pink));
+        }
+        .phase-card:hover { transform: translateY(-6px); border-color: rgba(250,148,195,0.5); }
+        .phase-card:hover .phase-glow { opacity: 1; }
+
+        .phase-glow {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(250,148,195,0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .phase-icon-wrap {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: var(--dark);
+            border: 1px solid #333;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative; z-index: 1;
+            transition: border-color 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .phase-card:hover .phase-icon-wrap { border-color: var(--pink); }
+        .phase-icon-wrap svg { width: 26px; height: 26px; stroke: var(--pink); fill: none; }
+
+        .phase-num { color: var(--purple); font-weight: 900; font-size: 1.5rem; opacity: 0.3; margin-right: 0.5rem; }
+        .phase-header { display: flex; align-items: center; margin-bottom: 0.75rem; position: relative; z-index: 1; }
+        .phase-title { color: #fff; font-weight: 700; font-size: 1.1rem; }
+        .phase-desc { color: #888; font-size: 0.875rem; line-height: 1.7; position: relative; z-index: 1; transition: color 0.3s; }
+        .phase-card:hover .phase-desc { color: #bbb; }
+
+        /* =====================
+           EBOOK
+        ===================== */
+        #ebook {
+            padding: 6rem 0;
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ebook-bg-grad {
+            position: absolute; inset: 0;
+            background: linear-gradient(to right, var(--purple), transparent);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        .ebook-blob {
+            position: absolute;
+            left: -80px; top: 50%;
+            transform: translateY(-50%);
+            width: 380px; height: 380px;
+            background: var(--pink);
+            border-radius: 50%;
+            filter: blur(130px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .ebook-flex {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 900px) { .ebook-flex { flex-direction: column; } }
+
+        .ebook-img-col {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .ebook-img-wrap {
+            position: relative;
+        }
+        .ebook-glow {
+            position: absolute;
+            inset: -1rem;
+            background: linear-gradient(to right, var(--pink), #e06c9f, var(--purple));
+            border-radius: 16px;
+            filter: blur(30px);
+            opacity: 0.4;
+            animation: pulse-grad 4s ease-in-out infinite;
+        }
+        .ebook-img-wrap img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            transition: transform 0.4s;
+        }
+        .ebook-img-wrap:hover img { transform: scale(1.03) rotate(1deg); }
+
+        .ebook-copy { flex: 1; }
+
+        .ebook-tag {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            background: rgba(250,148,195,0.1);
+            border: 1px solid rgba(250,148,195,0.3);
+            color: var(--pink);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .ebook-h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .ebook-desc {
+            font-size: 1.05rem;
+            color: #ccc;
+            line-height: 1.8;
+            border-left: 2px solid var(--purple);
+            padding-left: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .ebook-btns { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+        .btn-ebook-primary {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            background: linear-gradient(to right, var(--pink), #d66ba0);
+            color: var(--dark);
+            padding: 1rem 2rem;
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 0 25px rgba(250,148,195,0.3);
+            transition: transform 0.2s;
+        }
+        .btn-ebook-primary:hover { transform: translateY(-2px); }
+
+        .btn-ebook-outline {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 1rem 2rem;
+            border-radius: 2px;
+            border: 1px solid var(--purple);
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .btn-ebook-outline:hover { border-color: var(--pink); background: rgba(250,148,195,0.08); }
+
+        /* =====================
+           FOR YOU
+        ===================== */
+        #audience {
+            padding: 6rem 0;
+            background: var(--darker);
+        }
+
+        .section-divider {
+            width: 96px; height: 4px;
+            background: linear-gradient(to right, var(--purple), var(--pink));
+            margin: 1.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 700px) { .audience-grid { grid-template-columns: 1fr; } }
+
+        .audience-card {
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: 2px;
+            border: 1px solid #333;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .audience-card:hover {
+            border-color: var(--pink);
+            box-shadow: 0 0 20px rgba(75,59,110,0.3);
+        }
+        .audience-card:hover .check-icon { transform: scale(1.1); }
+
+        .check-icon {
+            width: 48px; height: 48px;
+            stroke: var(--pink); fill: none;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 8px rgba(250,148,195,0.4));
+            transition: transform 0.3s;
+        }
+
+        .audience-card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; }
+        .audience-card p { color: #888; line-height: 1.7; transition: color 0.3s; }
+        .audience-card:hover p { color: #bbb; }
+
+        /* =====================
+           TRUST QUOTE
+        ===================== */
+        #trust {
+            padding: 5rem 0;
+            background: linear-gradient(to right, var(--dark), rgba(75,59,110,0.1), var(--dark));
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+            text-align: center;
+        }
+
+        #trust h2 { font-size: clamp(1.5rem, 3.5vw, 2.75rem); font-weight: 700; margin-bottom: 1rem; }
+
+        .trust-sub {
+            background: linear-gradient(to right, var(--pink), #e06c9f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* =====================
+           FORM SECTION
+        ===================== */
+        #form-section {
+            padding: 6rem 0;
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-bg-blob {
+            position: absolute;
+            top: 0; right: 0;
+            width: 700px; height: 700px;
+            background: linear-gradient(to bottom, rgba(75,59,110,0.2), transparent);
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 900px) { .form-grid { grid-template-columns: 1fr; } }
+
+        .form-cta-col { display: flex; flex-direction: column; justify-content: center; }
+
+        .form-h2 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-body { font-size: 1.1rem; color: #ccc; font-weight: 300; line-height: 1.7; margin-bottom: 2rem; }
+
+        .form-teaser {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--charcoal), #101010);
+            border-radius: 12px;
+            border: 1px solid #333;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .form-teaser::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(to right, rgba(75,59,110,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .form-teaser:hover::before { opacity: 1; }
+        .form-teaser h4 { font-weight: 700; font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .form-teaser p { color: #888; margin-bottom: 1.25rem; }
+        .form-teaser-link {
+            display: flex; align-items: center; gap: 0.5rem;
+            color: var(--pink); font-weight: 700; font-size: 1.05rem;
+            transition: color 0.2s, gap 0.2s;
+        }
+        .form-teaser-link:hover { color: #fff; gap: 0.75rem; }
+
+        @media (max-width: 900px) { .form-teaser { display: none; } }
+
+        .form-embed-col {
+            background: var(--charcoal);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+            min-height: 700px;
+        }
+
+        .form-top-bar {
+            height: 8px;
+            background: linear-gradient(to right, var(--purple), var(--pink), var(--purple));
+        }
+
+        .form-embed-col iframe {
+            width: 100%;
+            height: calc(100% - 8px);
+            min-height: 700px;
+            border: none;
+            display: block;
+        }
+
+        /* =====================
+           FINAL CTA / CONSULTATION
+        ===================== */
+        #consultation {
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .consult-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, var(--purple), #2d2342);
+        }
+
+        .consult-texture {
+            position: absolute; inset: 0;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .consult-content { position: relative; z-index: 1; }
+
+        .consult-h2 {
+            font-size: clamp(2rem, 5vw, 3.75rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+        }
+        .consult-h2 em { color: var(--pink); font-style: italic; }
+
+        .consult-body {
+            color: rgba(255,255,255,0.88);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .consult-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            justify-content: center;
+        }
+
+        .btn-consult-outline {
+            padding: 1.1rem 2.5rem;
+            border: 2px solid #fff;
+            color: #fff;
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: background 0.2s, color 0.2s;
+            display: inline-block;
+        }
+        .btn-consult-outline:hover { background: #fff; color: var(--purple); }
+
+        .btn-consult-pink {
+            padding: 1.1rem 2.5rem;
+            background: var(--pink);
+            color: var(--dark);
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: background 0.2s, transform 0.2s;
+            display: inline-block;
+        }
+        .btn-consult-pink:hover { background: #fff; transform: scale(1.04); }
+
+        /* =====================
+           FOOTER
+        ===================== */
+        footer {
+            background: #050505;
+            padding: 3rem 0;
+            border-top: 1px solid #333;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo img {
+            height: 32px;
+            width: auto;
+            opacity: 0.45;
+            filter: brightness(0) invert(1);
+            transition: opacity 0.2s;
+        }
+        .footer-logo img:hover { opacity: 1; }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .footer-links { display: flex; gap: 1rem; }
+        .footer-links a { color: #666; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--pink); }
+
+        /* =====================
+           INLINE SVG ICONS
+        ===================== */
+        .icon { display: inline-block; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar">
+    <div class="container">
+        <div class="nav-inner">
+
+            <div class="nav-logo">
+                <a href="#hero" onclick="scrollToSection('hero'); return false;">
+                    <img src="https://storage.googleapis.com/msgsndr/LgRVFPCaTSUDI98gnphT/media/67796155b0a11f5e6bc22618.png" alt="Quinning Season Logo">
+                </a>
+            </div>
+
+            <div class="nav-links">
+                <button onclick="scrollToSection('about')">About</button>
+                <button onclick="scrollToSection('system')">The System</button>
+                <button onclick="scrollToSection('ebook')">The Book</button>
+                <a href="https://quinningseason.app.clientclub.net/login" target="_blank" rel="noreferrer" class="btn-login">Member Login</a>
+                <button onclick="scrollToSection('form-section')" class="btn-nav-cta">Get Started</button>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <button onclick="scrollToSection('about')">About</button>
+        <button onclick="scrollToSection('system')">The System</button>
+        <button onclick="scrollToSection('ebook')">The Book</button>
+        <a href="https://quinningseason.app.clientclub.net/login" target="_blank" rel="noreferrer">Member Login</a>
+        <button onclick="scrollToSection('form-section')" class="mobile-cta">Get Started</button>
+    </div>
+</nav>
+
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+    <div class="hero-video-wrap">
+        <video autoplay loop muted playsinline>
+            <source src="https://storage.googleapis.com/msgsndr/LgRVFPCaTSUDI98gnphT/media/68393d72adbd8f03ca459341.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay-t"></div>
+        <div class="hero-overlay-lr"></div>
+    </div>
+
+    <div class="hero-content">
+        <div class="badge">Quinning Season™</div>
+        <h1 class="hero-h1">
+            Turn Your Vision Into a<br>
+            <span class="grad">Funded Business Reality</span>
+        </h1>
+        <p class="hero-p">
+            Join the movement empowering urban professionals to unlock business credit, build wealth, and scale smart.
+        </p>
+        <div class="hero-btns">
+            <button onclick="scrollToSection('form-section')" class="btn-primary">Start Building Today</button>
+            <button onclick="scrollToSection('consultation')" class="btn-outline">Schedule Consultation</button>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about">
+    <div class="about-blob-r"></div>
+    <div class="about-blob-l"></div>
+    <div class="container">
+        <div class="about-grid">
+
+            <!-- Text -->
+            <div>
+                <div class="section-label">
+                    <div class="line"></div>
+                    <span>The Strategist</span>
+                </div>
+                <h2 class="section-h2">Meet <span style="background:linear-gradient(to right,#fff,#aaa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Quinn Gibson Lewis</span></h2>
+                <div class="quote-block">
+                    <p>"From Texarkana roots to a national platform, transforming passion into power moves."</p>
+                </div>
+                <p class="about-body">
+                    Quinn has transformed her passion for purpose into power moves for entrepreneurs across the country. Through <strong>Quinning Season™</strong>, she provides hands-on, heart-centered strategies to help you build a business that's built to last.
+                </p>
+                <ul class="credential-list">
+                    <li>
+                        <div class="cred-icon">
+                            <!-- Star icon -->
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill:var(--pink)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <span>Presidential Lifetime Achievement Award Recipient</span>
+                    </li>
+                    <li>
+                        <div class="cred-icon">
+                            <!-- TrendingUp icon -->
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                        </div>
+                        <span>15+ Years in Business Coaching & Brand Protection</span>
+                    </li>
+                    <li>
+                        <div class="cred-icon">
+                            <!-- Users icon -->
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <span>Empowering Women, Families & Underserved Entrepreneurs</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Image -->
+            <div class="about-img-col">
+                <div class="about-img-glow"></div>
+                <div class="about-img-frame">
+                    <img src="https://storage.googleapis.com/msgsndr/LgRVFPCaTSUDI98gnphT/media/6959d49105b511498d008531.jpg" alt="Quinn Gibson Lewis">
+                    <div class="about-img-overlay"></div>
+                    <div class="about-img-caption">
+                        <div class="caption-label">Founder & CEO</div>
+                        <div class="caption-name">Quinning Season™</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== 4-PHASE SYSTEM ==================== -->
+<section id="system">
+    <div class="system-bg"></div>
+    <div class="container">
+        <div class="section-title-wrap">
+            <h2>Our Proven <span class="pink-text">4-Phase</span> Credit System</h2>
+            <p>We don't just give game. We give structure.</p>
+        </div>
+
+        <div class="phases-grid">
+
+            <!-- Phase 1 -->
+            <div class="phase-card">
+                <div class="phase-glow"></div>
+                <div class="phase-icon-wrap">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--pink);fill:none;width:26px;height:26px;"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                </div>
+                <div class="phase-header"><span class="phase-num">01</span><span class="phase-title">Foundation</span></div>
+                <p class="phase-desc">Set up your business entity, structure, and compliance correctly from day one.</p>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="phase-card">
+                <div class="phase-glow"></div>
+                <div class="phase-icon-wrap">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--pink);fill:none;width:26px;height:26px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div class="phase-header"><span class="phase-num">02</span><span class="phase-title">Positioning</span></div>
+                <p class="phase-desc">Establish banking relationships, reporting vendors, and essential net 30 accounts.</p>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="phase-card">
+                <div class="phase-glow"></div>
+                <div class="phase-icon-wrap">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--pink);fill:none;width:26px;height:26px;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
+                <div class="phase-header"><span class="phase-num">03</span><span class="phase-title">Build</span></div>
+                <p class="phase-desc">Start stacking trade lines strategically to grow your business credit profile.</p>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="phase-card">
+                <div class="phase-glow"></div>
+                <div class="phase-icon-wrap">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--pink);fill:none;width:26px;height:26px;"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                </div>
+                <div class="phase-header"><span class="phase-num">04</span><span class="phase-title">Leverage</span></div>
+                <p class="phase-desc">Unlock funding, high-limit cards, and capital – all under your EIN.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== EBOOK ==================== -->
+<section id="ebook">
+    <div class="ebook-bg-grad"></div>
+    <div class="ebook-blob"></div>
+    <div class="container">
+        <div class="ebook-flex">
+
+            <div class="ebook-img-col">
+                <div class="ebook-img-wrap">
+                    <div class="ebook-glow"></div>
+                    <img src="https://storage.googleapis.com/msgsndr/LgRVFPCaTSUDI98gnphT/media/6806cf37a6679558f41d753a.png" alt="Business Credit eBook Cover">
+                </div>
+            </div>
+
+            <div class="ebook-copy">
+                <div class="ebook-tag">Best Seller</div>
+                <h2 class="ebook-h2">Excellent Business Credit<br><span style="background:linear-gradient(to right,var(--pink),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Starts Here.</span></h2>
+                <p class="ebook-desc">
+                    Get Quinn's step-by-step blueprint to getting funded without risking your personal credit. This isn't fluff—it's the exact playbook used to secure capital for hundreds of entrepreneurs.
+                </p>
+                <div class="ebook-btns">
+                    <button onclick="scrollToSection('form-section')" class="btn-ebook-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Download Guide
+                    </button>
+                    <a href="https://link.fastpaydirect.com/payment-link/6806e5c0fb7379b348aa9486" target="_blank" rel="noreferrer" class="btn-ebook-outline">
+                        Buy Directly
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== FOR YOU ==================== -->
+<section id="audience">
+    <div class="container">
+        <div style="text-align:center;">
+            <h2 class="section-h2" style="margin-bottom:0;">This Is For You If...</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="audience-grid">
+
+            <div class="audience-card">
+                <svg class="check-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <h3>You're Just Starting</h3>
+                <p>You are starting your business and don't want to go broke trying to fund it yourself.</p>
+            </div>
+
+            <div class="audience-card">
+                <svg class="check-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <h3>You've Been Denied</h3>
+                <p>You've been denied credit before and need a structured, proven approach to get a 'Yes'.</p>
+            </div>
+
+            <div class="audience-card">
+                <svg class="check-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <h3>You Want Protection</h3>
+                <p>You are tired of risking your personal savings and credit score to fund business operations.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== TRUST ==================== -->
+<section id="trust">
+    <div class="container">
+        <h2>"We Don't Teach Theory – We Build Results."</h2>
+        <p class="trust-sub">Real People. Real Funding. Real Transformation.</p>
+    </div>
+</section>
+
+
+<!-- ==================== FORM / LEAD CAPTURE ==================== -->
+<section id="form-section">
+    <div class="form-bg-blob"></div>
+    <div class="container">
+        <div class="form-grid">
+
+            <!-- Left -->
+            <div class="form-cta-col">
+                <h2 class="form-h2">
+                    Let's Build.<br>
+                    <span style="background:linear-gradient(to right,var(--pink),#e06c9f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">One-on-One.</span>
+                </h2>
+                <p class="form-body">
+                    Whether you need the eBook to start or a full consultation to strategize, this is your moment. Speak directly with Quinn or a vetted credit strategist.
+                </p>
+
+                <div class="form-teaser">
+                    <h4>Ready for the next level?</h4>
+                    <p>Skip the line and schedule your consultation immediately.</p>
+                    <button onclick="scrollToSection('consultation')" class="form-teaser-link">
+                        Jump to Scheduler
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: GHL Form Embed -->
+            <div class="form-embed-col">
+                <div class="form-top-bar"></div>
+                <iframe
+                    src="https://api.leadconnectorhq.com/widget/form/BKtGqb7ZU6k9eEel4tQV"
+                    id="inline-BKtGqb7ZU6k9eEel4tQV"
+                    data-layout="{'id':'INLINE'}"
+                    data-trigger-type="alwaysShow"
+                    data-activation-type="alwaysActivated"
+                    data-deactivation-type="neverDeactivate"
+                    data-form-name="Lead Submission Form"
+                    data-height="900"
+                    data-layout-iframe-id="inline-BKtGqb7ZU6k9eEel4tQV"
+                    data-form-id="BKtGqb7ZU6k9eEel4tQV"
+                    title="Lead Submission Form"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== FINAL CTA ==================== -->
+<section id="consultation">
+    <div class="consult-bg"></div>
+    <div class="consult-texture"></div>
+    <div class="container consult-content">
+        <h2 class="consult-h2">This Is Your<br><em>Quinning Season.</em></h2>
+        <p class="consult-body">
+            Stop waiting for permission. Get the knowledge, get the funding, and build the business you deserve.
+        </p>
+        <div class="consult-btns">
+            <a href="https://link.fastpaydirect.com/payment-link/6806e5c0fb7379b348aa9486" target="_blank" rel="noreferrer" class="btn-consult-outline">
+                Get The eBook
+            </a>
+            <a href="https://api.leadconnectorhq.com/widget/bookings/qsdc" target="_blank" rel="noreferrer" class="btn-consult-pink">
+                Schedule Consultation
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <img src="https://storage.googleapis.com/msgsndr/LgRVFPCaTSUDI98gnphT/media/67796155d4ebc46c04c8671f.png" alt="Q Logo">
+            </div>
+            <div class="footer-right">
+                <span>© <span id="year"></span> Quinning Season™. All Rights Reserved.</span>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ==================== VANILLA JS ==================== -->
+<script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll helper.
+    // Named scrollToSection (NOT scrollTo) on purpose: inline onclick handlers
+    // run with the clicked element in scope, so a global named scrollTo is
+    // shadowed by the built-in Element.scrollTo() and the call silently no-ops.
+    function scrollToSection(id) {
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        var menu = document.getElementById('mobileMenu');
+        if (menu) menu.classList.remove('open');
+    }
+
+    // Navbar scroll effect
+    var navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }, { passive: true });
+
+    // Mobile menu toggle
+    var navToggle = document.getElementById('navToggle');
+    var mobileMenu = document.getElementById('mobileMenu');
+    navToggle.addEventListener('click', function () {
+        mobileMenu.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>
