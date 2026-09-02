@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>International Telephone Input</title>
+<meta name="description" content="For entering, formatting, and validating international telephone numbers." />
+
+</head>
+<body>
+
+<!-- ==========================================================================
+     GOHIGHLEVEL: paste everything between the two "GHL COPY" markers below
+     into a Custom Code / Custom JS-HTML element. Nothing outside them matters.
+     ========================================================================== -->
+
+<!-- ===================== GHL COPY: START ===================== -->
+
+<!-- intl-tel-input v29.2.3 (MIT). The CSS resolves its own flag sprites
+     relative to this URL, so keep it pointed at the CDN.
+     The "WithUtils" bundle has the formatting/validation utils baked in, so
+     there is no second dynamic import to go wrong inside a page builder. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.3/dist/css/intlTelInput.css" />
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.3/dist/js/intlTelInputWithUtils.min.js"></script>
+
+<style>
+/* Every rule is scoped to .itl so nothing here can leak into the rest of the
+   GoHighLevel page (and the page's theme can't easily leak in either). */
+.itl {
+  --itl-bg: #ffffff;
+  --itl-bg-soft: #f6f7fb;
+  --itl-ink: #14161d;
+  --itl-ink-soft: #5b6273;
+  --itl-line: #e4e7ef;
+  --itl-brand: #4338ca;
+  --itl-brand-ink: #ffffff;
+  --itl-brand-soft: #eef0ff;
+  --itl-ok: #0f7b4f;
+  --itl-bad: #b4232c;
+  --itl-radius: 14px;
+  --itl-shadow: 0 1px 2px rgba(16, 20, 40, .05), 0 12px 32px rgba(16, 20, 40, .07);
+  --itl-max: 1100px;
+
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--itl-ink);
+  background: var(--itl-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-align: center;
+}
+.itl *,
+.itl *::before,
+.itl *::after { box-sizing: border-box; }
+
+.itl a { color: var(--itl-brand); text-decoration: none; }
+.itl a:hover { text-decoration: underline; }
+.itl p { margin: 0 0 1rem; }
+.itl h1, .itl h2, .itl h3 { margin: 0 0 .5rem; line-height: 1.15; letter-spacing: -0.02em; }
+.itl ul { margin: 0; padding-left: 1.1rem; }
+.itl img { max-width: 100%; height: auto; }
+
+.itl__section {
+  padding: 72px 20px;
+  border-top: 1px solid var(--itl-line);
+}
+.itl__inner { max-width: var(--itl-max); margin: 0 auto; }
+.itl__section h2 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem); }
+.itl__lead { color: var(--itl-ink-soft); }
+
+/* ---------- Hero ---------- */
+.itl__hero {
+  padding: 88px 20px 80px;
+  border-top: 0;
+  background:
+    radial-gradient(900px 420px at 50% -140px, var(--itl-brand-soft), transparent 70%),
+    var(--itl-bg);
+}
+.itl__hero h1 {
+  font-size: clamp(2.25rem, 1.3rem + 4.2vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.itl__nowrap { white-space: nowrap; }
+.itl__subtitle {
+  max-width: 44rem;
+  margin: 1rem auto 2rem;
+  font-size: clamp(1rem, .95rem + .3vw, 1.15rem);
+  color: var(--itl-ink-soft);
+}
+
+/* ---------- Demo ---------- */
+.itl__demo {
+  position: relative;
+  max-width: 30rem;
+  margin: 0 auto 2rem;
+  text-align: left;
+}
+.itl__label {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+.itl .iti { display: block; width: 100%; }
+.itl__input {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--itl-ink);
+  background: var(--itl-bg);
+  border: 1px solid var(--itl-line);
+  border-radius: var(--itl-radius);
+  box-shadow: var(--itl-shadow);
+  outline: 0;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.itl__input:focus {
+  border-color: var(--itl-brand);
+  box-shadow: 0 0 0 4px var(--itl-brand-soft);
+}
+
+.itl__results {
+  margin-top: 14px;
+  padding: 14px 16px;
+  min-height: 56px;
+  font-size: .9rem;
+  background: var(--itl-bg-soft);
+  border: 1px solid var(--itl-line);
+  border-radius: var(--itl-radius);
+}
+.itl__results-empty { color: var(--itl-ink-soft); margin: 0; }
+.itl__grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 14px;
+  margin: 0;
+}
+.itl__grid dt { color: var(--itl-ink-soft); white-space: nowrap; }
+.itl__grid dd {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+.itl__yes { color: var(--itl-ok); font-weight: 600; }
+.itl__no  { color: var(--itl-bad); font-weight: 600; }
+
+.itl__field { position: relative; }
+
+/* Toast fired by intl-tel-input's "strict:reject" event. It sits just below the
+   input, overlaying the top of the results panel, so it never covers the copy
+   above the demo. */
+.itl__toast {
+  position: absolute;
+  left: 0; right: 0; top: calc(100% + 12px);
+  z-index: 3;
+  padding: 10px 14px;
+  font-size: .875rem;
+  color: var(--itl-brand-ink);
+  background: var(--itl-ink);
+  border-radius: 10px;
+  box-shadow: var(--itl-shadow);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+.itl__toast--on { opacity: 1; transform: translateY(0); }
+
+/* ---------- Buttons ---------- */
+/* Two classes deep on purpose: `.itl a` would otherwise win on specificity and
+   repaint the label brand-purple on a brand-purple background. */
+.itl .itl__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: 14px 26px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--itl-brand-ink);
+  background: var(--itl-brand);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+}
+.itl .itl__btn:hover { filter: brightness(1.08); text-decoration: none; transform: translateY(-1px); }
+.itl .itl__btn:focus-visible { outline: 3px solid var(--itl-brand-soft); outline-offset: 2px; }
+
+/* ---------- Sponsor ---------- */
+.itl__sponsor { background: var(--itl-bg-soft); }
+.itl__sponsor-mark {
+  display: inline-block;
+  margin: .5rem 0 1rem;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #f22f46;
+}
+.itl__sponsor p { max-width: 42rem; margin: 0 auto; color: var(--itl-ink-soft); }
+
+/* ---------- Social proof ---------- */
+.itl__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 44px;
+  margin-top: 28px;
+}
+.itl__logo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--itl-ink-soft);
+  opacity: .75;
+  filter: grayscale(1);
+}
+
+/* ---------- Stats ---------- */
+.itl__stats { background: var(--itl-bg-soft); }
+.itl__stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+}
+.itl__stat-number {
+  display: block;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.itl__stat-label { color: var(--itl-ink-soft); font-size: .95rem; }
+
+/* ---------- Features ---------- */
+.itl__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+  text-align: left;
+}
+.itl__card {
+  display: flex;
+  gap: 14px;
+  padding: 24px;
+  background: var(--itl-bg);
+  border: 1px solid var(--itl-line);
+  border-radius: var(--itl-radius);
+}
+.itl__card-icon { flex: 0 0 auto; color: var(--itl-brand); margin-top: 2px; }
+.itl__card h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+.itl__card li { color: var(--itl-ink-soft); font-size: .93rem; }
+
+/* ---------- Presets ---------- */
+.itl__presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px 0;
+}
+.itl__preset {
+  padding: 9px 18px;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--itl-ink);
+  background: var(--itl-bg);
+  border: 1px solid var(--itl-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.itl__preset:hover { border-color: var(--itl-brand); }
+.itl__preset[aria-pressed="true"] {
+  color: var(--itl-brand-ink);
+  background: var(--itl-brand);
+  border-color: var(--itl-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .itl *, .itl *::before, .itl *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+
+<div class="itl">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="itl__section itl__hero">
+    <div class="itl__inner">
+      <h1>International<br /><span class="itl__nowrap">Telephone Input</span></h1>
+
+      <p class="itl__subtitle">
+        For entering, formatting, and validating international telephone numbers.
+        Available in
+        <a href="https://intl-tel-input.com/docs/vanilla-javascript">vanilla JavaScript</a>, or as
+        <a href="https://intl-tel-input.com/docs/react-component">React</a>,
+        <a href="https://intl-tel-input.com/docs/vue-component">Vue</a>,
+        <a href="https://intl-tel-input.com/docs/angular-component">Angular</a>, and
+        <a href="https://intl-tel-input.com/docs/svelte-component">Svelte</a> components.
+      </p>
+
+      <div class="itl__demo">
+        <label class="itl__label" for="itlPhone">Enter your phone number</label>
+
+        <div class="itl__field">
+          <input type="tel" id="itlPhone" class="itl__input" autocomplete="tel" />
+          <div class="itl__toast" id="itlToast" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="itl__results" id="itlResults" aria-live="polite">
+          <p class="itl__results-empty">Type a number to see the output here</p>
+        </div>
+      </div>
+
+      <!-- EDIT: point this at your own funnel step / offer page. -->
+      <a class="itl__btn" href="https://intl-tel-input.com/docs/integrations">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M8.5 2.687c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783" />
+        </svg>
+        Get started
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================== SPONSOR ========================== -->
+  <section class="itl__section itl__sponsor">
+    <div class="itl__inner">
+      <h2>Sponsored by</h2>
+      <!-- EDIT: upload the logo to the GHL media library and swap this wordmark
+           for <img src="…" height="60" alt="Twilio logo" />. -->
+      <span class="itl__sponsor-mark">Twilio</span>
+      <p>
+        Use
+        <a href="https://www.twilio.com/blog/international-telephone-input-twilio?utm_source=intl-tel-input.com&amp;utm_medium=referral&amp;utm_campaign=intl_tel_input">Twilio's
+        API to build phone verification, SMS 2FA, appointment reminders, marketing
+        notifications and so much more</a>. We can't wait to see what you build.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================= SOCIAL PROOF ======================== -->
+  <section class="itl__section">
+    <div class="itl__inner">
+      <h2>Trusted by teams worldwide</h2>
+      <!-- EDIT: replace each span with <img class="itl__logo" src="…" alt="…" />
+           once the logo files are in the GHL media library. -->
+      <div class="itl__logos">
+        <span class="itl__logo">Nike</span>
+        <span class="itl__logo">Dell</span>
+        <span class="itl__logo">Universal Music</span>
+        <span class="itl__logo">Ubuntu</span>
+        <span class="itl__logo">Forbes</span>
+        <span class="itl__logo">QuickBooks</span>
+        <span class="itl__logo">UNICEF</span>
+        <span class="itl__logo">IKEA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STATS ========================== -->
+  <section class="itl__section itl__stats">
+    <div class="itl__inner">
+      <!-- EDIT: these three figures are placeholders — drop in your own current
+           numbers before this page goes live. -->
+      <div class="itl__stats-row">
+        <div>
+          <span class="itl__stat-number">300k+</span>
+          <span class="itl__stat-label">websites</span>
+        </div>
+        <div>
+          <span class="itl__stat-number">1.5M+</span>
+          <span class="itl__stat-label">npm downloads/month</span>
+        </div>
+        <div>
+          <span class="itl__stat-number">7k+</span>
+          <span class="itl__stat-label">GitHub stars</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== FEATURES ========================= -->
+  <section class="itl__section">
+    <div class="itl__inner">
+      <h2>Features</h2>
+
+      <div class="itl__cards">
+        <div class="itl__card">
+          <svg class="itl__card-icon" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.44.58.98 1.12l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a12 12 0 0 0-1.12-.98zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg>
+          <div>
+            <h3>Fast country picking</h3>
+            <ul>
+              <li>Search by country name or dial code</li>
+              <li>Full keyboard navigation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="itl__card">
+          <svg class="itl__card-icon" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg>
+          <div>
+            <h3>Smart defaults</h3>
+            <ul>
+              <li>Auto-detect the user's country</li>
+              <li>Example placeholders per country</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="itl__card">
+          <svg class="itl__card-icon" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.421-7.009c-.362-1.03-.037-2.137.703-2.877z"/></svg>
+          <div>
+            <h3>Formatting &amp; output</h3>
+            <ul>
+              <li>Formats the number as the user types</li>
+              <li>Extract standard E.164 numbers to store</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="itl__card">
+          <svg class="itl__card-icon" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101-.025c.076-.023.174-.062.293-.118.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56"/><path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0"/></svg>
+          <div>
+            <h3>Validation</h3>
+            <ul>
+              <li>Validate numbers with specific error types</li>
+              <li>Only allow users to type valid digits and enforce max length</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="itl__card">
+          <svg class="itl__card-icon" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855A8 8 0 0 0 5.145 4H7.5zM4.09 4a9.3 9.3 0 0 1 .64-1.539 6.7 6.7 0 0 1 .597-.933A7.03 7.03 0 0 0 2.255 4zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a7 7 0 0 0-.656 2.5zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5zm3.653 0v2.5h2.99a12.5 12.5 0 0 0-.337-2.5zM5.145 12q.208.58.468 1.068c.552 1.035 1.218 1.65 1.887 1.855V12zm.182 2.472a7 7 0 0 1-.597-.933A9.3 9.3 0 0 1 4.09 12H2.255a7 7 0 0 0 3.072 2.472M3.82 11a13.7 13.7 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5zm6.853 3.472A7 7 0 0 0 13.745 12H11.91a9.3 9.3 0 0 1-.64 1.539 7 7 0 0 1-.597.933M8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855q.26-.487.468-1.068zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.7 13.7 0 0 1-.312 2.5m2.802-3.5a7 7 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7 7 0 0 0-3.072-2.472c.218.284.418.598.597.933M10.855 4a8 8 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4z"/></svg>
+          <div>
+            <h3>International &amp; accessible</h3>
+            <ul>
+              <li>Translated into 55 languages</li>
+              <li>Support for RTL and alternative numerals</li>
+              <li>Screen reader-friendly ARIA markup</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="itl__card">
+          <svg class="itl__card-icon" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1.5a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1.5a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0v-1zM11.5 12a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1.5a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z"/></svg>
+          <div>
+            <h3>Developer-friendly</h3>
+            <ul>
+              <li>Theme it with CSS variables (e.g. dark mode) or utility classes like Tailwind</li>
+              <li>TypeScript definitions included</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== PRESETS ========================== -->
+  <section class="itl__section itl__stats">
+    <div class="itl__inner">
+      <h2>Playground presets</h2>
+      <p class="itl__lead">Tap a preset to rebuild the demo above with a different configuration.</p>
+
+      <div class="itl__presets" id="itlPresets" role="group" aria-label="Demo presets"></div>
+
+      <p class="itl__lead" style="margin-bottom:0">
+        Or browse the <a href="https://intl-tel-input.com/docs/integrations">docs</a> and
+        <a href="https://intl-tel-input.com/examples/vanilla-javascript/validation">examples</a>.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var input     = document.getElementById("itlPhone");
+  var results   = document.getElementById("itlResults");
+  var toast     = document.getElementById("itlToast");
+  var presetsEl = document.getElementById("itlPresets");
+
+  if (!input || !window.intlTelInput) { return; }
+
+  // Shared across every preset. Anything a preset sets overrides these.
+  var BASE = {
+    initialCountry: "us",
+    separateDialCode: true,
+    strictMode: true,
+    formatAsYouType: true,
+    countrySearch: true
+
+    // To auto-detect the visitor's country by IP instead of defaulting to "us",
+    // delete `initialCountry` above and uncomment this. It costs one extra
+    // third-party request per page view, so it is off by default.
+    // , initialCountry: ""
+    // , initialCountryLookup: function () {
+    //     return fetch("https://ipapi.co/json")
+    //       .then(function (r) { return r.json(); })
+    //       .then(function (d) { return (d && d.country_code) || "us"; })
+    //       .catch(function () { return "us"; });
+    //   }
+  };
+
+  var PRESETS = [
+    { id: "default",  label: "Default",            options: {} },
+    { id: "national", label: "National format",    options: { initialCountry: "gb", separateDialCode: false, numberDisplayFormat: "NATIONAL" } },
+    { id: "us-ca",    label: "US &amp; Canada only",   options: { onlyCountries: ["us", "ca"] } },
+    { id: "no-flags", label: "No flags",           options: { showFlags: false } },
+    { id: "no-search",label: "No country search",  options: { countrySearch: false } },
+    { id: "loose",    label: "Strict mode off",    options: { strictMode: false } }
+  ];
+
+  var iti = null;
+  var toastTimer = null;
+
+  function assign(target) {
+    for (var i = 1; i < arguments.length; i++) {
+      var src = arguments[i];
+      for (var k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) { target[k] = src[k]; } }
+    }
+    return target;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function row(term, value, className) {
+    return "<dt>" + escapeHtml(term) + "</dt><dd" +
+      (className ? ' class="' + className + '"' : "") + ">" + escapeHtml(value) + "</dd>";
+  }
+
+  function render() {
+    if (!iti || !input.value.trim()) {
+      results.innerHTML = '<p class="itl__results-empty">Type a number to see the output here</p>';
+      return;
+    }
+
+    var country = iti.getSelectedCountry();
+    var valid   = iti.isValidNumber();
+    var html = "";
+
+    html += row("E.164", iti.getNumber("E164") || "—");
+    html += row("International", iti.getNumber("INTERNATIONAL") || "—");
+    html += row("National", iti.getNumber("NATIONAL") || "—");
+    html += row("Country", country ? country.name + " (" + country.iso2.toUpperCase() + ", +" + country.dialCode + ")" : "—");
+    html += row("Valid", valid ? "yes" : "no", valid ? "itl__yes" : "itl__no");
+
+    if (valid) {
+      html += row("Type", iti.getNumberType() || "UNKNOWN");
+    } else {
+      html += row("Error", iti.getValidationError() || "INVALID_NUMBER");
+    }
+
+    results.innerHTML = '<dl class="itl__grid">' + html + "</dl>";
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    clearTimeout(toastTimer);
+    toast.classList.add("itl__toast--on");
+    toastTimer = setTimeout(hideToast, 3500);
+  }
+
+  function hideToast() {
+    clearTimeout(toastTimer);
+    toast.classList.remove("itl__toast--on");
+  }
+
+  function onStrictReject(e) {
+    var detail = e.detail || {};
+    showToast(detail.reason === "max-length"
+      ? "That would make the number too long for the selected country."
+      : "Only a leading + and digits are allowed.");
+  }
+
+  function mount(options) {
+    if (iti) {
+      iti.destroy();
+      input.removeEventListener("strict:reject", onStrictReject);
+      input.removeEventListener("open:countryselector", hideToast);
+      input.removeEventListener("countrychange", render);
+      input.removeEventListener("input", render);
+      hideToast();
+    }
+    iti = window.intlTelInput(input, assign({}, BASE, options || {}));
+    input.addEventListener("input", render);
+    input.addEventListener("countrychange", render);
+    input.addEventListener("strict:reject", onStrictReject);
+    // The country selector opens right where the toast sits, so get out of its way.
+    input.addEventListener("open:countryselector", hideToast);
+    render();
+  }
+
+  // Build the preset chips.
+  PRESETS.forEach(function (preset, index) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "itl__preset";
+    btn.innerHTML = preset.label;
+    btn.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+    btn.addEventListener("click", function () {
+      var chips = presetsEl.querySelectorAll(".itl__preset");
+      for (var i = 0; i < chips.length; i++) { chips[i].setAttribute("aria-pressed", "false"); }
+      btn.setAttribute("aria-pressed", "true");
+      mount(preset.options);
+      input.focus();
+    });
+    presetsEl.appendChild(btn);
+  });
+
+  mount(PRESETS[0].options);
+})();
+</script>
+
+<!-- ====================== GHL COPY: END ====================== -->
+
+</body>
+</html>
