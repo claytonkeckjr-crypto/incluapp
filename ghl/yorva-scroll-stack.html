@@ -1,0 +1,342 @@
+<!--
+  ============================================================================
+  YORVA — "Four Moves" scroll-stack section
+  Paste into a GoHighLevel Custom Code / HTML element (a full-width 1-col row).
+  Everything is self-contained: no React, no Tailwind, no build step.
+
+  QUICK EDITS
+  1. Card images  -> set data-image="https://assets.cdn.filesafe.space/.../file.png"
+                     on each .yv-card. Leave it empty to keep the duotone art.
+  2. CTA link     -> replace href="#book" on .yv-cta (calendar / form URL).
+  3. Brand colors -> the --yv-* tokens in :root below.
+  4. Fonts        -> delete the <link> to inherit the GHL theme's fonts.
+  5. Preview only -> delete the block marked "PREVIEW ONLY" before pasting.
+  ============================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap">
+
+<style>
+/* ---- tokens ------------------------------------------------------------ */
+:root{
+  --yv-paper:#EDEDE9;          /* section ground: bone, faint green-grey bias */
+  --yv-surface:#FFFFFF;
+  --yv-ink:#14161C;            /* blue-black */
+  --yv-ink-soft:#5B5F6B;
+  --yv-ink-faint:#8B8F99;
+  --yv-line:#D8D8D2;
+  --yv-accent:#2B31C9;         /* ultramarine */
+  --yv-accent-ink:#FFFFFF;
+  --yv-shadow:0 24px 60px -24px rgba(20,22,28,.45);
+  --yv-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --yv-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --yv-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --yv-stick:6.5rem;           /* sticky offset — raise if your GHL header is fixed */
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --yv-paper:#101216; --yv-surface:#1A1D24; --yv-ink:#F0F0EC; --yv-ink-soft:#A6AAB4;
+    --yv-ink-faint:#767B86; --yv-line:#2A2E37; --yv-accent:#8C90FF; --yv-accent-ink:#12131A;
+    --yv-shadow:0 24px 60px -24px rgba(0,0,0,.75);
+  }
+}
+:root[data-theme="dark"]{
+  --yv-paper:#101216; --yv-surface:#1A1D24; --yv-ink:#F0F0EC; --yv-ink-soft:#A6AAB4;
+  --yv-ink-faint:#767B86; --yv-line:#2A2E37; --yv-accent:#8C90FF; --yv-accent-ink:#12131A;
+  --yv-shadow:0 24px 60px -24px rgba(0,0,0,.75);
+}
+
+/* ---- PREVIEW ONLY — delete these 2 lines when pasting into GoHighLevel --- */
+html,body{background:var(--yv-paper);}
+body{margin:0;}
+/* ------------------------------------------------------------------------ */
+
+.yv *,.yv *::before,.yv *::after{box-sizing:border-box;}
+.yv{
+  background:var(--yv-paper); color:var(--yv-ink);
+  font-family:var(--yv-body); font-size:16px; line-height:1.6;
+  padding:clamp(4rem,9vw,7.5rem) 0 clamp(3rem,6vw,5rem);
+  -webkit-font-smoothing:antialiased;
+}
+.yv__wrap{width:100%; max-width:1240px; margin:0 auto; padding:0 clamp(1.25rem,4vw,2.5rem);}
+.yv__grid{display:grid; grid-template-columns:1fr; gap:clamp(2.5rem,5vw,4rem); align-items:start;}
+@media (min-width:1024px){ .yv__grid{grid-template-columns:minmax(280px,.85fr) 1.35fr; gap:4.5rem;} }
+
+/* ---- intro column ------------------------------------------------------ */
+@media (min-width:1024px){ .yv__intro{position:sticky; top:var(--yv-stick);} }
+.yv__eyebrow{
+  font-family:var(--yv-mono); font-size:.75rem; font-weight:500; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--yv-accent); margin:0 0 1.25rem;
+  display:flex; align-items:center; gap:.75rem;
+}
+.yv__eyebrow::after{content:""; flex:1; height:1px; background:var(--yv-line); max-width:120px;}
+.yv__h2{
+  font-family:var(--yv-display); font-weight:800; letter-spacing:-.02em; line-height:1.02;
+  font-size:clamp(2.25rem,4.6vw,3.5rem); margin:0 0 1.5rem; text-wrap:balance;
+}
+.yv__h2 em{font-style:normal; color:var(--yv-accent); display:block;}
+.yv__lede{color:var(--yv-ink-soft); font-size:1.0625rem; max-width:46ch; margin:0 0 2rem;}
+.yv__meta{
+  font-family:var(--yv-mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--yv-ink-faint); border-top:1px solid var(--yv-line); padding-top:1rem;
+  display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:0;
+}
+
+/* ---- the stack --------------------------------------------------------- */
+.yv__stack{position:relative;}
+.yv-slot{
+  position:sticky; top:var(--yv-stick);
+  height:64vh; display:flex; align-items:flex-start; justify-content:center;
+}
+@media (min-width:768px){ .yv-slot{height:76vh;} }
+.yv-slot--last{height:auto; padding-bottom:1rem;}
+
+.yv-card{
+  position:relative; width:100%; max-width:660px; border-radius:32px; overflow:hidden;
+  transform-origin:top center; cursor:pointer; color:#fff;
+  box-shadow:var(--yv-shadow);
+  transform:scale(calc(1 - .022 * var(--i)));
+  transition:transform .4s cubic-bezier(.2,.7,.3,1), box-shadow .4s ease;
+  background:
+    linear-gradient(150deg, var(--c1) 0%, var(--c2) 100%);
+}
+.yv-card:hover,.yv-card:focus-visible{transform:scale(calc(1 - .022 * var(--i) + .014));}
+.yv-card:focus-visible{outline:3px solid var(--yv-accent); outline-offset:4px;}
+
+.yv-card__media{position:relative; aspect-ratio:4/3; overflow:hidden;}
+@media (min-width:768px){ .yv-card__media{aspect-ratio:16/11;} }
+.yv-card__media::before{ /* fine measurement grid — the reporting motif */
+  content:""; position:absolute; inset:0; opacity:.16;
+  background-image:
+    repeating-linear-gradient(to right,rgba(255,255,255,.9) 0 1px,transparent 1px 64px),
+    repeating-linear-gradient(to bottom,rgba(255,255,255,.9) 0 1px,transparent 1px 64px);
+}
+.yv-card__media::after{ /* legibility wash under the headline */
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(to top,rgba(8,9,14,.78) 0%,rgba(8,9,14,.28) 45%,rgba(8,9,14,0) 72%);
+}
+.yv-card__img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none;
+}
+.yv-card__img[src]{display:block;}
+.yv-card__ghost{
+  position:absolute; right:-.06em; top:-.16em; margin:0;
+  font-family:var(--yv-display); font-weight:800; font-size:clamp(9rem,20vw,15rem);
+  line-height:1; color:rgba(255,255,255,.085); letter-spacing:-.05em; pointer-events:none;
+}
+.yv-card__step{
+  position:absolute; top:1.75rem; left:1.75rem; z-index:2;
+  font-family:var(--yv-mono); font-size:.7rem; font-weight:500; letter-spacing:.2em;
+  text-transform:uppercase; color:rgba(255,255,255,.82);
+  display:inline-flex; align-items:center; gap:.6rem;
+}
+.yv-card__step b{color:var(--hot); font-weight:500;}
+@media (min-width:768px){ .yv-card__step{top:2.25rem; left:3rem;} }
+
+.yv-card__body{
+  position:absolute; left:1.75rem; right:1.75rem; bottom:1.5rem; z-index:2;
+  display:flex; flex-direction:column; gap:1rem; pointer-events:none;
+}
+@media (min-width:768px){ .yv-card__body{left:3rem; right:3rem; bottom:2.5rem;} }
+.yv-card__title{
+  font-family:var(--yv-display); font-weight:800; text-transform:uppercase;
+  font-size:clamp(1.35rem,3.1vw,2.15rem); line-height:1.1; letter-spacing:.005em;
+  margin:0; max-width:20ch; color:#fff; text-wrap:balance;
+}
+.yv-card__title span{color:var(--hot);}
+.yv-card__chips{
+  display:flex; flex-wrap:wrap; gap:.4rem; margin:0; padding:0; list-style:none;
+  font-family:var(--yv-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
+}
+.yv-card__chips li{
+  border:1px solid rgba(255,255,255,.32); border-radius:999px;
+  padding:.3rem .7rem; color:rgba(255,255,255,.9); backdrop-filter:blur(2px);
+}
+
+/* ---- CTA --------------------------------------------------------------- */
+.yv__ctarow{display:flex; justify-content:center; margin-top:clamp(2rem,5vw,3.5rem); position:relative; z-index:3;}
+.yv-cta{
+  display:inline-flex; align-items:center; gap:1.15rem; text-decoration:none;
+  background:var(--yv-surface); border:1px solid var(--yv-line); border-radius:999px;
+  padding:.55rem 2rem .55rem .55rem; box-shadow:0 2px 10px rgba(20,22,28,.06);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.yv-cta:hover{transform:translateY(-2px) scale(1.02); box-shadow:0 18px 34px -16px rgba(20,22,28,.5);}
+.yv-cta:focus-visible{outline:3px solid var(--yv-accent); outline-offset:3px;}
+.yv-cta__icon{
+  flex:0 0 auto; width:3.25rem; height:3.25rem; border-radius:999px; background:var(--yv-accent);
+  color:var(--yv-accent-ink); display:grid; place-items:center;
+}
+.yv-cta__icon svg{width:1.6rem; height:1.6rem;}
+.yv-cta__text{display:flex; flex-direction:column; text-align:left;}
+.yv-cta__sm{
+  font-family:var(--yv-mono); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--yv-ink-faint);
+}
+.yv-cta__lg{
+  font-family:var(--yv-display); font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+  font-size:clamp(1rem,2vw,1.25rem); color:var(--yv-ink); line-height:1.2;
+}
+
+/* ---- reduced motion: no stacking illusion, plain readable flow ---------- */
+@media (prefers-reduced-motion: reduce){
+  .yv-slot{position:static; height:auto; margin-bottom:1.5rem;}
+  .yv-card{transform:none !important; transition:none;}
+}
+</style>
+
+<section class="yv" id="yorva-process" aria-labelledby="yv-heading">
+  <div class="yv__wrap">
+    <div class="yv__grid">
+
+      <div class="yv__intro">
+        <p class="yv__eyebrow">The engagement</p>
+        <h2 class="yv__h2" id="yv-heading">Four moves from<em>guesswork to pipeline</em></h2>
+        <p class="yv__lede">
+          Most agencies sell you channels. We rebuild the machine underneath — the offer, the
+          funnel, the follow-up and the reporting — so every dollar you spend has somewhere to
+          land and something to prove.
+        </p>
+        <p class="yv__meta"><span>90-day builds</span><span>One team</span><span>One dashboard</span></p>
+      </div>
+
+      <div class="yv__stack">
+
+        <div class="yv-slot">
+          <article class="yv-card" style="--i:0; --c1:#12141C; --c2:#2B31C9; --hot:#A6AAFF;" tabindex="0" data-image="">
+            <div class="yv-card__media">
+              <img class="yv-card__img" alt="">
+              <p class="yv-card__ghost" aria-hidden="true">01</p>
+            </div>
+            <p class="yv-card__step"><b>01</b> Diagnose</p>
+            <div class="yv-card__body">
+              <h3 class="yv-card__title">We find out where the budget is actually going <span>in the first 14 days</span></h3>
+              <ul class="yv-card__chips"><li>Ad account audit</li><li>Blended CAC</li><li>MER baseline</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="yv-slot">
+          <article class="yv-card" style="--i:1; --c1:#12141C; --c2:#1E5F6B; --hot:#7FD6E2;" tabindex="0" data-image="">
+            <div class="yv-card__media">
+              <img class="yv-card__img" alt="">
+              <p class="yv-card__ghost" aria-hidden="true">02</p>
+            </div>
+            <p class="yv-card__step"><b>02</b> Build</p>
+            <div class="yv-card__body">
+              <h3 class="yv-card__title">Offers, pages and funnels built to convert — <span>not to win awards</span></h3>
+              <ul class="yv-card__chips"><li>Offer stack</li><li>Landing pages</li><li>Split tests</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="yv-slot">
+          <article class="yv-card" style="--i:2; --c1:#12141C; --c2:#5B2A57; --hot:#E7A6DF;" tabindex="0" data-image="">
+            <div class="yv-card__media">
+              <img class="yv-card__img" alt="">
+              <p class="yv-card__ghost" aria-hidden="true">03</p>
+            </div>
+            <p class="yv-card__step"><b>03</b> Launch</p>
+            <div class="yv-card__body">
+              <h3 class="yv-card__title">Paid, email and SMS running as one system <span>inside GoHighLevel</span></h3>
+              <ul class="yv-card__chips"><li>Workflows</li><li>A2P 10DLC</li><li>Speed to lead</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="yv-slot yv-slot--last">
+          <article class="yv-card" style="--i:3; --c1:#12141C; --c2:#7A5A1E; --hot:#F2CE86;" tabindex="0" data-image="">
+            <div class="yv-card__media">
+              <img class="yv-card__img" alt="">
+              <p class="yv-card__ghost" aria-hidden="true">04</p>
+            </div>
+            <p class="yv-card__step"><b>04</b> Compound</p>
+            <div class="yv-card__body">
+              <h3 class="yv-card__title">Every lead tracked from first click to <span>closed revenue</span></h3>
+              <ul class="yv-card__chips"><li>Attribution</li><li>LTV:CAC</li><li>Cohort reporting</li></ul>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="yv__ctarow">
+      <a class="yv-cta" href="#book">
+        <span class="yv-cta__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>
+          </svg>
+        </span>
+        <span class="yv-cta__text">
+          <span class="yv-cta__sm">No pitch deck</span>
+          <span class="yv-cta__lg">Book a 30-min teardown</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var CONFIG = {
+    sound:      false,  // true = soft click tick on card / CTA press (WebAudio, no files)
+    haptics:    true,   // short vibration on tap, phones that support it
+    stickyFix:  true    // clears overflow:hidden on GHL row wrappers, which kills position:sticky
+  };
+
+  var root = document.getElementById('yorva-process');
+  if (!root) return;
+
+  /* GoHighLevel wraps sections in containers that often carry overflow:hidden.
+     position:sticky silently stops working inside one, so clear it upward. */
+  if (CONFIG.stickyFix) {
+    for (var el = root.parentElement; el && el !== document.body; el = el.parentElement) {
+      var ov = getComputedStyle(el).overflow;
+      if (ov === 'hidden' || ov === 'clip') el.style.overflow = 'visible';
+    }
+  }
+
+  /* Swap in client imagery: data-image="https://assets.cdn.filesafe.space/.../file.png" */
+  root.querySelectorAll('.yv-card[data-image]').forEach(function (card, i) {
+    var url = card.getAttribute('data-image');
+    if (!url) return;
+    var img = card.querySelector('.yv-card__img');
+    img.loading = 'lazy';
+    img.alt = 'YORVA step ' + (i + 1);
+    img.src = url;
+    img.addEventListener('error', function () { img.removeAttribute('src'); });
+  });
+
+  /* Feedback: a 40ms sine tick + a vibration, both opt-in above. */
+  var ctx = null;
+  function tick(freq) {
+    if (!CONFIG.sound) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      var osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime;
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.05, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.05);
+    } catch (e) { CONFIG.sound = false; }
+  }
+  function press() {
+    tick(660);
+    if (CONFIG.haptics && navigator.vibrate) navigator.vibrate(8);
+  }
+
+  root.querySelectorAll('.yv-card, .yv-cta').forEach(function (el) {
+    el.addEventListener('pointerdown', press);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') press();
+    });
+  });
+})();
+</script>
